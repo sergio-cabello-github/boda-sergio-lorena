@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Opciones de alojamiento para la boda de Sergio y Lorena, cerca de Pinar del Pastor." />
+    <title>Alojamiento | Sergio &amp; Lorena</title>
+    <style>
+        :root {
+          --bg: #f7f2ee;
+          --bg-soft: #efe4dc;
+          --card: #fff;
+          --text: #2f2a27;
+          --muted: #7a6f67;
+          --border: #e6ddd7;
+          --accent: #2d2a26;
+          --accent-2: #b89476;
+          --shadow: 0 10px 30px rgba(0,0,0,.06);
+          --max-width: 1180px;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+          margin: 0;
+          font-family: Georgia, "Times New Roman", serif;
+          background: var(--bg);
+          color: var(--text);
+          line-height: 1.6;
+        }
+        a { color: inherit; text-decoration: none; }
+        .container { width: min(100% - 32px, var(--max-width)); margin: 0 auto; }
+        .site-nav { background: rgba(255,255,255,.82); border-bottom: 1px solid var(--border); }
+        .site-nav-inner {
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 8px;
+          min-height: 72px;
+        }
+        .site-nav a {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 10px 14px;
+          border-radius: 999px;
+          color: var(--muted);
+          font-size: 15px;
+          transition: background .2s ease, color .2s ease;
+        }
+        .site-nav a:hover, .site-nav a[aria-current="page"] { background: var(--bg-soft); color: var(--text); }
+        .hero {
+          padding: 76px 0 64px;
+          background:
+            radial-gradient(circle at 85% 10%, rgba(184,148,118,.2), transparent 25%),
+            linear-gradient(135deg, #efe4dc, #f7f2ee 72%);
+        }
+        .hero-copy { max-width: 760px; }
+        .eyebrow {
+          margin: 0 0 10px;
+          color: var(--accent-2);
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: .14em;
+          text-transform: uppercase;
+        }
+        h1, h2, h3, p { margin-top: 0; }
+        h1 { margin-bottom: 16px; font-size: clamp(42px, 7vw, 76px); line-height: 1; font-weight: 500; letter-spacing: -.035em; }
+        .lead { max-width: 680px; margin-bottom: 0; font-size: clamp(18px, 2vw, 22px); color: #4b433e; }
+        .section { padding: 64px 0; }
+        .section-heading { max-width: 760px; margin-bottom: 28px; }
+        .section-heading h2 { margin-bottom: 8px; font-size: clamp(30px, 4vw, 42px); line-height: 1.12; }
+        .muted { color: var(--muted); }
+        .hotel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        .hotel-card {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 28px;
+          border: 1px solid var(--border);
+          border-radius: 26px;
+          background: var(--card);
+          box-shadow: var(--shadow);
+        }
+        .hotel-image {
+          width: 100%;
+          aspect-ratio: 16 / 9;
+          margin-bottom: 22px;
+          border-radius: 18px;
+          object-fit: cover;
+        }
+        .hotel-type {
+          display: inline-flex;
+          margin-bottom: 18px;
+          padding: 7px 12px;
+          border-radius: 999px;
+          background: var(--bg-soft);
+          color: #72543d;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: .04em;
+        }
+        .hotel-card h3 { margin-bottom: 10px; font-size: 25px; line-height: 1.2; }
+        .hotel-facts {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin: 0 0 16px;
+        }
+        .hotel-fact {
+          padding: 6px 10px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          color: #5d544f;
+          font-size: 13px;
+          font-weight: 700;
+        }
+        .hotel-rating { color: #72543d; }
+        .hotel-card p { margin-bottom: 24px; color: var(--muted); }
+        .hotel-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+        .btn {
+          display: inline-flex;
+          min-height: 44px;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          padding: 10px 15px;
+          border: 1px solid var(--border);
+          border-radius: 14px;
+          background: #fff;
+          color: var(--text);
+          font-size: 14px;
+          font-weight: 700;
+          transition: transform .2s ease, background .2s ease;
+        }
+        .btn:hover { transform: translateY(-1px); background: #faf8f7; }
+        .btn-primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+        .btn-primary:hover { background: #45403b; }
+        .note {
+          margin-top: 24px;
+          padding: 20px 22px;
+          border: 1px solid var(--border);
+          border-radius: 18px;
+          background: rgba(255,255,255,.65);
+          color: var(--muted);
+          font-size: 14px;
+        }
+        footer { border-top: 1px solid var(--border); background: rgba(255,255,255,.75); }
+        .footer-inner { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0; color: var(--muted); font-size: 14px; }
+        @media (max-width: 800px) {
+          .hotel-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+          .site-nav-inner { justify-content: center; padding: 8px 0; }
+          .site-nav a { padding: 9px 10px; font-size: 14px; }
+          .hero { padding: 56px 0 48px; }
+          .section { padding: 48px 0; }
+          .hotel-card { padding: 22px; }
+          .footer-inner { flex-direction: column; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          html { scroll-behavior: auto; }
+          *, *::before, *::after { transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Navegación principal">
+    <div class="container site-nav-inner">
+        <a href="index.html">Bienvenidos</a>
+        <a href="confirmacion.html">Confirmar asistencia</a>
+        <a href="maps.html">Cómo llegar</a>
+        <a href="hoteles.html" aria-current="page">Alojamiento</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="container hero-copy">
+        <p class="eyebrow">Planifica tu estancia</p>
+        <h1>Dónde alojarse</h1>
+        <p class="lead">Si quieres quedarte cerca después de la celebración, aquí tienes algunas opciones que pueden servirte para organizar el viaje.</p>
+    </div>
+</header>
+
+<main>
+    <section class="section" aria-labelledby="alojamientos-titulo">
+        <div class="container">
+            <div class="section-heading">
+                <p class="eyebrow">Opciones para descansar</p>
+                <h2 id="alojamientos-titulo">Alojamientos recomendados</h2>
+                <p class="muted">Consulta cada enlace para ver los servicios, precios y disponibilidad para tus fechas.</p>
+            </div>
+            <div class="hotel-grid">
+                <article class="hotel-card">
+                    <img class="hotel-image" src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/758914531.jpg?k=ac3659f8410c48433fe61d7dac452489369e8eed87a156a1cf881afb01cc4e8f&amp;o=" alt="Fotografía de Suites Puerta Doñana" loading="lazy" />
+                    <span class="hotel-type">Suites</span>
+                    <h3>Suites Puerta Doñana</h3>
+                    <p class="hotel-facts">
+                        <span class="hotel-fact">13,3 km aprox. por carretera</span>
+                        <span class="hotel-fact hotel-rating"><span aria-hidden="true">★</span> 4,5/5 en Google</span>
+                    </p>
+                    <p>Una opción tipo suite para quienes prefieren una estancia independiente. Consulta su ubicación y los detalles directamente en el mapa.</p>
+                    <div class="hotel-actions">
+                        <a class="btn btn-primary" href="https://www.google.es/maps/place/SUITES+PUERTA+DO%C3%91ANA/@37.2934088,-6.3846753,16.21z/data=!4m12!1m2!2m1!1sHoteles!3m8!1s0xd12033c1ceb0ccd:0xcab2c493ac4e955a!5m2!4m1!1i2!8m2!3d37.2912332!4d-6.3777958!16s%2Fg%2F11ygwzdfv_?entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Ver en Google Maps <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+                <article class="hotel-card">
+                    <img class="hotel-image" src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/121195753.jpg?k=8fa061932384fdaf61aef5e61d7ab4b1b64a57206b66fe34f33c2b5c9d1c315b&amp;o=" alt="Fotografía de Casas Los Pinos" loading="lazy" />
+                    <span class="hotel-type">Casa rural</span>
+                    <h3>Casas Los Pinos</h3>
+                    <p class="hotel-facts">
+                        <span class="hotel-fact">14,4 km aprox. por carretera</span>
+                        <span class="hotel-fact hotel-rating"><span aria-hidden="true">★</span> 4,5/5 en Google</span>
+                    </p>
+                    <p>Una alternativa de alojamiento rural. En su web puedes consultar las casas, sus características y cómo reservar.</p>
+                    <div class="hotel-actions">
+                        <a class="btn btn-primary" href="https://www.casaslospinos.es/" target="_blank" rel="noopener noreferrer">Visitar su web <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+                <article class="hotel-card">
+                    <img class="hotel-image" src="https://photos.hotelbeds.com/giata/bigger/00/001166/001166a_hb_a_026.jpg" alt="Fotografía del Hotel Abades Benacazón" loading="lazy" />
+                    <span class="hotel-type">Hotel</span>
+                    <h3>Hotel Abades Benacazón</h3>
+                    <p class="hotel-facts">
+                        <span class="hotel-fact">22,9 km aprox. por carretera</span>
+                        <span class="hotel-fact hotel-rating"><span aria-hidden="true">★</span> 4,7/5 en Google</span>
+                    </p>
+                    <p>Hotel en Benacazón. Revisa la ubicación y calcula el trayecto hasta Pinar del Pastor antes de reservar.</p>
+                    <div class="hotel-actions">
+                        <a class="btn btn-primary" href="https://www.google.es/maps/place/Hotel+Abades+Benacaz%C3%B3n/@37.3524266,-6.2222372,15.49z/data=!4m12!1m2!2m1!1sHoteles!3m8!1s0xd121129a14948e9:0xfe6a341bc1d315c0!5m2!4m1!1i2!8m2!3d37.3596337!4d-6.1992357!16s%2Fg%2F1pp2tvt4q?entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Ver en Google Maps <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+                <article class="hotel-card">
+                    <img class="hotel-image" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0-AJ37PhL4GV8czGPw4hlX7NVxI087ZRI2iF0ezIRWf7PmlK17ngKEHcsgD9Az1DmhuJ3f1RvJyjunnaLSau5Eofe1VI67w5kPHH2Q4VP111hmjCeMhrfm-ehKTDqZdDrwOIJOJ6FfQ/s1600/IMG_0026.JPG" alt="Fotografía de Ardea Purpurea" loading="lazy" />
+                    <span class="hotel-type">Alojamiento rural</span>
+                    <h3>Ardea Purpurea</h3>
+                    <p class="hotel-facts">
+                        <span class="hotel-fact">2,7 km aprox. por carretera</span>
+                        <span class="hotel-fact hotel-rating"><span aria-hidden="true">★</span> 4,7/5 en Google</span>
+                    </p>
+                    <p>Una opción de alojamiento en el entorno de Doñana. Consulta las condiciones y disponibilidad en la página de reserva.</p>
+                    <div class="hotel-actions">
+                        <a class="btn btn-primary" href="https://www.booking.com/hotel/es/ardea-purpurea.es.html" target="_blank" rel="noopener noreferrer">Ver en Booking.com <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+            </div>
+            <p class="note">Las distancias por carretera son aproximadas y pueden variar según la ruta. Las valoraciones de Google también pueden cambiar; comprueba la información actual en cada ficha antes de reservar.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>Sergio &amp; Lorena · 2 de octubre de 2027</div>
+        <a href="index.html">Volver a la página principal</a>
+    </div>
+</footer>
+</body>
+</html>
