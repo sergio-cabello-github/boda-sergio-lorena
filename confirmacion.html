@@ -4,14 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Confirmar asistencia | Sergio &amp; Lorena</title>
+    <meta name="description" content="Confirma tu asistencia a la boda de Sergio y Lorena." />
     <style>
         :root {
           --bg: #f7f2ee;
           --bg-soft: #efe4dc;
+          --card: #fff;
           --text: #2f2a27;
           --muted: #7a6f67;
+          --accent: #2d2a26;
           --border: #e6ddd7;
-          --max-width: 1180px;
+          --success-bg: #e8f7ee;
+          --success-text: #176a3a;
+          --error-bg: #fdecec;
+          --error-text: #9d2d2d;
+          --shadow: 0 18px 48px rgba(67, 48, 34, 0.09);
         }
 
         * {
@@ -19,9 +26,12 @@
         }
 
         body {
+          min-height: 100vh;
           margin: 0;
           font-family: "Georgia", "Times New Roman", serif;
-          background: var(--bg);
+          background:
+            radial-gradient(ellipse at 50% 0, rgba(184, 148, 118, 0.16), transparent 42rem),
+            var(--bg);
           color: var(--text);
           line-height: 1.5;
         }
@@ -32,12 +42,12 @@
         }
 
         .container {
-          width: min(100% - 32px, var(--max-width));
+          width: min(100% - 32px, 1040px);
           margin: 0 auto;
         }
 
         .site-nav {
-          background: rgba(255,255,255,0.82);
+          background: rgba(255, 255, 255, 0.82);
           border-bottom: 1px solid var(--border);
         }
 
@@ -67,6 +77,225 @@
           color: var(--text);
         }
 
+        .hero {
+          padding: 76px 0 64px;
+          background:
+            linear-gradient(90deg, rgba(33, 39, 29, 0.68), rgba(33, 39, 29, 0.22)),
+            url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85") center 48% / cover,
+            var(--bg-soft);
+          color: #fff;
+        }
+
+        .hero-copy {
+          max-width: 720px;
+        }
+
+        .hero .eyebrow {
+          color: #f4d8bd;
+        }
+
+        .hero h1 {
+          margin: 0 0 16px;
+          font-size: clamp(42px, 7vw, 76px);
+          font-weight: 500;
+          letter-spacing: -0.035em;
+          line-height: 1;
+        }
+
+        .hero .lead {
+          max-width: 640px;
+          margin: 0 0 26px;
+          color: rgba(255, 255, 255, 0.92);
+          font-size: clamp(18px, 2vw, 22px);
+        }
+
+        .actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        .hero .btn {
+          min-height: 48px;
+          gap: 9px;
+          padding: 12px 19px;
+          border-radius: 16px;
+          font-weight: 700;
+        }
+
+        .hero .btn-primary {
+          background: #fff;
+          color: var(--accent);
+        }
+
+        .hero .btn-secondary {
+          border-color: rgba(255, 255, 255, 0.65);
+          background: rgba(255, 255, 255, 0.1);
+          color: #fff;
+        }
+
+        main {
+          padding: clamp(36px, 7vw, 76px) 0 80px;
+        }
+
+        .eyebrow {
+          margin: 0 0 10px;
+          color: var(--muted);
+          font-size: 12px;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+        }
+
+        .form-card {
+          max-width: 880px;
+          margin: 0 auto;
+          padding: clamp(22px, 5vw, 48px);
+          border: 1px solid rgba(230, 221, 215, 0.9);
+          border-radius: 28px;
+          background: var(--card);
+          box-shadow: var(--shadow);
+        }
+
+        .form-heading {
+          margin-bottom: 28px;
+          padding-bottom: 22px;
+          border-bottom: 1px solid var(--border);
+        }
+
+        .form-heading h2 {
+          margin: 0 0 6px;
+          font-size: 25px;
+          font-weight: 500;
+        }
+
+        .form-heading p {
+          margin: 0;
+          color: var(--muted);
+          font-size: 14px;
+        }
+
+        form {
+          display: grid;
+          gap: 22px;
+        }
+
+        .form-grid-2,
+        .form-grid-3 {
+          display: grid;
+          gap: 18px;
+        }
+
+        .form-grid-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .form-grid-3 {
+          grid-template-columns: 1.2fr 0.7fr 1fr;
+        }
+
+        label {
+          display: block;
+          margin-bottom: 8px;
+          font-size: 14px;
+          font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+          width: 100%;
+          min-height: 50px;
+          padding: 13px 15px;
+          border: 1px solid var(--border);
+          border-radius: 13px;
+          outline: none;
+          background: #fff;
+          color: var(--text);
+          font: inherit;
+          font-size: 15px;
+          transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+          border-color: #b8a89b;
+          box-shadow: 0 0 0 4px rgba(184, 148, 118, 0.13);
+        }
+
+        textarea {
+          min-height: 126px;
+          resize: vertical;
+        }
+
+        .error {
+          margin-top: 6px;
+          color: #b3261e;
+          font-size: 13px;
+        }
+
+        .hint-box {
+          padding: 14px 16px;
+          border: 1px solid var(--border);
+          border-radius: 14px;
+          background: #f8f4f1;
+          color: #5d544f;
+          font-size: 14px;
+        }
+
+        .form-actions {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+
+        .btn {
+          display: inline-flex;
+          min-height: 50px;
+          align-items: center;
+          justify-content: center;
+          padding: 13px 23px;
+          border: 1px solid transparent;
+          border-radius: 14px;
+          background: var(--accent);
+          box-shadow: 0 8px 18px rgba(45, 42, 38, 0.14);
+          color: #fff;
+          cursor: pointer;
+          font: inherit;
+          font-size: 15px;
+          font-weight: 600;
+          transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+          opacity: 0.92;
+          transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+          cursor: wait;
+          opacity: 0.7;
+          transform: none;
+        }
+
+        .status {
+          padding: 14px 16px;
+          border-radius: 14px;
+          font-size: 14px;
+          font-weight: 600;
+        }
+
+        .status.success {
+          background: var(--success-bg);
+          color: var(--success-text);
+        }
+
+        .status.error {
+          background: var(--error-bg);
+          color: var(--error-text);
+        }
+
         @media (max-width: 720px) {
           .site-nav-inner {
             justify-content: center;
@@ -76,6 +305,15 @@
           .site-nav a {
             padding: 9px 10px;
             font-size: 14px;
+          }
+
+          .hero {
+            padding: 56px 0 48px;
+          }
+
+          .form-grid-2,
+          .form-grid-3 {
+            grid-template-columns: 1fr;
           }
         }
     </style>
@@ -89,5 +327,219 @@
         <a href="hoteles.html">Alojamiento</a>
     </div>
 </nav>
+
+<header class="hero">
+    <div class="container hero-copy">
+        <p class="eyebrow">RSVP · 2 de octubre de 2027</p>
+        <h1>Confirma tu asistencia</h1>
+        <p class="lead">Nos hará muchísima ilusión celebrar este día contigo. Cuéntanos si podrás acompañarnos y comparte cualquier detalle que debamos tener en cuenta.</p>
+        <div class="actions">
+            <a class="btn btn-primary" href="#rsvpForm">Rellenar el formulario</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <section class="form-card" aria-labelledby="formTitle">
+            <div class="form-heading">
+                <h2 id="formTitle">Cuéntanos tus planes</h2>
+                <p>Los campos de nombre y email son necesarios para registrar tu respuesta.</p>
+            </div>
+
+            <form id="rsvpForm">
+                <div>
+                    <label for="nombre">Nombre y apellidos</label>
+                    <input id="nombre" name="nombre" type="text" placeholder="Ej. Marta Pérez García" />
+                    <div class="error" id="error-nombre"></div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div>
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="tu@email.com" />
+                        <div class="error" id="error-email"></div>
+                    </div>
+                    <div>
+                        <label for="telefono">Teléfono</label>
+                        <input id="telefono" name="telefono" type="text" placeholder="Opcional" />
+                    </div>
+                </div>
+
+                <div class="form-grid-3">
+                    <div>
+                        <label for="asistencia">¿Vendrás?</label>
+                        <select id="asistencia" name="asistencia">
+                            <option value="si">Sí, allí estaré</option>
+                            <option value="no">No podré asistir</option>
+                            <option value="quizas">Todavía no lo sé</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="asistentes">Nº de asistentes</label>
+                        <select id="asistentes" name="asistentes">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="ninos">¿Vendrás con niños?</label>
+                        <select id="ninos" name="ninos">
+                            <option value="">Selecciona</option>
+                            <option value="no">No</option>
+                            <option value="si">Sí</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div>
+                        <label for="alergias">Alergias o preferencias alimentarias</label>
+                        <textarea id="alergias" name="alergias" placeholder="Ej. vegetariano, gluten, frutos secos..."></textarea>
+                    </div>
+
+                    <div>
+                        <label for="mensaje">Mensaje para los novios</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Déjanos un mensaje bonito si te apetece"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div>
+                        <label for="cancion">¿Qué canción te gustaría escuchar?</label>
+                        <input id="cancion" name="cancion" type="text" placeholder="Ej. Viva la Vida" />
+                    </div>
+
+                    <div>
+                        <label for="transporte">Transporte</label>
+                        <input id="transporte" name="transporte" type="text" placeholder="Ej. Necesito bus / Iré en coche" />
+                    </div>
+                </div>
+
+                <div class="hint-box">
+                    Las confirmaciones se enviarán a:
+                    <strong>sergi.cabello@gmail.com</strong> y
+                    <strong>lorena.hercab@outlook.es</strong>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn" id="submitBtn">Enviar confirmación</button>
+                </div>
+
+                <div id="statusBox" style="display:none;"></div>
+            </form>
+        </section>
+    </div>
+</main>
+
+<script>
+    // =============================
+    // PEGA AQUÍ TU URL DE GOOGLE APPS SCRIPT
+    // =============================
+    // const SCRIPT_URL = "https://script.google.com/home/projects/1J66QJfXNhj1y4G6RH34W0fMVVybsD--nIr-mRdA0EhgdjOSnE9QtEHeU/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzHjPlH25UM5qBBq4qN1hmkKPbzSJIy4kzSy49G7ky-yYn4XGizaY_zLef9MFWtl65WA/exec";
+    // URL anterior (desactivada): https://script.google.com/macros/s/AKfycbzZxqDd8osVrZEbIqOCPx3b50dliAZqIdLb2afqi-Nk1jjWvS1t5cIdBDMI36iSfiv5dQ/exec
+
+    const form = document.getElementById("rsvpForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("statusBox");
+
+    const errorNombre = document.getElementById("error-nombre");
+    const errorEmail = document.getElementById("error-email");
+
+    function resetErrors() {
+      errorNombre.textContent = "";
+      errorEmail.textContent = "";
+    }
+
+    function showStatus(type, message) {
+      statusBox.style.display = "block";
+      statusBox.className = "status " + type;
+      statusBox.textContent = message;
+    }
+
+    function validateEmail(email) {
+      return /^\S+@\S+\.\S+$/.test(email);
+    }
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      resetErrors();
+      statusBox.style.display = "none";
+
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      data.email = (data.email || "").trim().toLowerCase(); // Email is the unique ID
+
+      let hasError = false;
+
+      if (!data.nombre || !data.nombre.trim()) {
+        errorNombre.textContent = "Por favor, indicanos tu nombre y apellidos.";
+        hasError = true;
+      }
+
+      if (!data.email) {
+        errorEmail.textContent = "Necesitamos tu email para identificar tu confirmacion.";
+        hasError = true;
+      } else if (!validateEmail(data.email)) {
+        errorEmail.textContent = "El email no parece valido.";
+        hasError = true;
+      }
+
+      if (hasError) return;
+
+      if (!SCRIPT_URL || SCRIPT_URL.includes("PEGA_AQUI")) {
+        showStatus("error", "Falta conectar la web con Google Apps Script. Primero debes pegar la URL del script.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enviando...";
+
+      try {
+        const payload = {
+          ...data,
+          evento: "Sergio & Lorena",
+          fechaEvento: "2 de octubre de 2027"
+        };
+
+        const encodedPayload = new URLSearchParams(payload).toString();
+
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+          },
+          body: encodedPayload
+        });
+
+        const resultText = await response.text();
+        console.log("Respuesta del servidor:", resultText);
+
+        const normalizedResult = resultText.toLowerCase();
+        const bodyOk = normalizedResult.includes("ok") || normalizedResult.includes("success");
+        if (!response.ok || !bodyOk) {
+          throw new Error("Respuesta no valida del servidor: " + resultText);
+        }
+
+        form.reset();
+        if (normalizedResult.includes("updated")) {
+          showStatus("success", "Hemos actualizado tu confirmacion existente (mismo email). Gracias.");
+        } else {
+          showStatus("success", "Gracias. Tu confirmacion se ha enviado correctamente.");
+        }
+      } catch (error) {
+        console.error(error);
+        showStatus("error", "Ha habido un problema al enviar la confirmacion. Intentalo de nuevo en unos minutos.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Enviar confirmacion";
+      }
+    });
+</script>
 </body>
 </html>
