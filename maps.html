@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Como llegar | Sergio &amp; Lorena</title>
+    <style>
+        :root {
+          --bg: #f7f2ee;
+          --bg-soft: #efe4dc;
+          --text: #2f2a27;
+          --muted: #7a6f67;
+          --border: #e6ddd7;
+          --max-width: 1180px;
+        }
+
+        * {
+          box-sizing: border-box;
+        }
+
+        body {
+          margin: 0;
+          font-family: "Georgia", "Times New Roman", serif;
+          background: var(--bg);
+          color: var(--text);
+          line-height: 1.5;
+        }
+
+        a {
+          color: inherit;
+          text-decoration: none;
+        }
+
+        .container {
+          width: min(100% - 32px, var(--max-width));
+          margin: 0 auto;
+        }
+
+        .site-nav {
+          background: rgba(255,255,255,0.82);
+          border-bottom: 1px solid var(--border);
+        }
+
+        .site-nav-inner {
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 8px;
+          min-height: 72px;
+        }
+
+        .site-nav a {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 10px 14px;
+          border-radius: 999px;
+          color: var(--muted);
+          font-size: 15px;
+          transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .site-nav a:hover,
+        .site-nav a[aria-current="page"] {
+          background: var(--bg-soft);
+          color: var(--text);
+        }
+
+        @media (max-width: 720px) {
+          .site-nav-inner {
+            justify-content: center;
+            padding: 8px 0;
+          }
+
+          .site-nav a {
+            padding: 9px 10px;
+            font-size: 14px;
+          }
+        }
+    </style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Navegación principal">
+    <div class="container site-nav-inner">
+        <a href="index.html">Bienvenidos</a>
+        <a href="confirmacion.html">Confirmar asistencia</a>
+        <a href="maps.html" aria-current="page">Como llegar</a>
+    </div>
+</nav>
+</body>
+</html>

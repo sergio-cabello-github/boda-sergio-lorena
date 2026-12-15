@@ -57,6 +57,37 @@
           margin: 0 auto;
         }
 
+        .site-nav {
+          background: rgba(255,255,255,0.82);
+          border-bottom: 1px solid var(--border);
+        }
+
+        .site-nav-inner {
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 8px;
+          min-height: 72px;
+        }
+
+        .site-nav a {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 10px 14px;
+          border-radius: 999px;
+          color: var(--muted);
+          font-size: 15px;
+          transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .site-nav a:hover,
+        .site-nav a[aria-current="page"] {
+          background: var(--bg-soft);
+          color: var(--text);
+        }
+
         .btn {
           display: inline-flex;
           align-items: center;
@@ -426,6 +457,16 @@
             padding-top: 42px;
           }
 
+          .site-nav-inner {
+            justify-content: center;
+            padding: 8px 0;
+          }
+
+          .site-nav a {
+            padding: 9px 10px;
+            font-size: 14px;
+          }
+
           .card {
             padding: 22px;
           }
@@ -433,6 +474,14 @@
     </style>
 </head>
 <body>
+
+<nav class="site-nav" aria-label="Navegación principal">
+    <div class="container site-nav-inner">
+        <a href="index.html" aria-current="page">Bienvenidos</a>
+        <a href="confirmacion.html">Confirmar asistencia</a>
+        <a href="maps.html">Como llegar</a>
+    </div>
+</nav>
 
 <header class="hero">
     <div class="container hero-grid">
@@ -459,8 +508,8 @@
             </div>
 
             <div class="hero-actions">
-                <a href="#confirmacion" class="btn btn-primary">Confirmar asistencia</a>
-                <a href="https://maps.app.goo.gl/SbiuNeXaoRZ5wB9u7" target="_blank" rel="noreferrer" class="btn btn-secondary">Ver ubicación</a>
+                <a href="confirmacion.html" class="btn btn-primary">Confirmar asistencia</a>
+                <a href="maps.html" class="btn btn-secondary">Ver ubicación</a>
             </div>
         </div>
 
