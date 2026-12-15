@@ -3,44 +3,35 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Como llegar | Sergio &amp; Lorena</title>
+    <meta name="description" content="Cómo llegar a Pinar del Pastor para la boda de Sergio y Lorena. Abre la ubicación en Google Maps y consulta nuestros consejos." />
+    <title>Cómo llegar | Sergio &amp; Lorena</title>
     <style>
         :root {
           --bg: #f7f2ee;
           --bg-soft: #efe4dc;
+          --card: #fff;
           --text: #2f2a27;
           --muted: #7a6f67;
           --border: #e6ddd7;
+          --accent: #2d2a26;
+          --accent-2: #b89476;
+          --shadow: 0 10px 30px rgba(0,0,0,.06);
           --max-width: 1180px;
         }
 
-        * {
-          box-sizing: border-box;
-        }
-
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
           margin: 0;
-          font-family: "Georgia", "Times New Roman", serif;
+          font-family: Georgia, "Times New Roman", serif;
           background: var(--bg);
           color: var(--text);
-          line-height: 1.5;
+          line-height: 1.6;
         }
-
-        a {
-          color: inherit;
-          text-decoration: none;
-        }
-
-        .container {
-          width: min(100% - 32px, var(--max-width));
-          margin: 0 auto;
-        }
-
-        .site-nav {
-          background: rgba(255,255,255,0.82);
-          border-bottom: 1px solid var(--border);
-        }
-
+        a { color: inherit; text-decoration: none; }
+        img { display: block; max-width: 100%; }
+        .container { width: min(100% - 32px, var(--max-width)); margin: 0 auto; }
+        .site-nav { background: rgba(255,255,255,.82); border-bottom: 1px solid var(--border); }
         .site-nav-inner {
           display: flex;
           justify-content: flex-end;
@@ -49,7 +40,6 @@
           gap: 8px;
           min-height: 72px;
         }
-
         .site-nav a {
           display: inline-flex;
           align-items: center;
@@ -58,25 +48,121 @@
           border-radius: 999px;
           color: var(--muted);
           font-size: 15px;
-          transition: background 0.2s ease, color 0.2s ease;
+          transition: background .2s ease, color .2s ease;
         }
-
-        .site-nav a:hover,
-        .site-nav a[aria-current="page"] {
+        .site-nav a:hover, .site-nav a[aria-current="page"] { background: var(--bg-soft); color: var(--text); }
+        .hero {
+          padding: 76px 0 64px;
+          background:
+            linear-gradient(90deg, rgba(33,39,29,.68), rgba(33,39,29,.22)),
+            url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85") center 48% / cover,
+            var(--bg-soft);
+          color: #fff;
+        }
+        .hero-copy { max-width: 720px; }
+        .eyebrow {
+          margin: 0 0 10px;
+          color: var(--accent-2);
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: .14em;
+          text-transform: uppercase;
+        }
+        .hero .eyebrow { color: #f4d8bd; }
+        h1, h2, h3, p { margin-top: 0; }
+        h1 { margin-bottom: 16px; font-size: clamp(42px, 7vw, 76px); line-height: 1; font-weight: 500; letter-spacing: -.035em; }
+        .lead { max-width: 640px; margin-bottom: 26px; font-size: clamp(18px, 2vw, 22px); color: rgba(255,255,255,.92); }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .btn {
+          display: inline-flex;
+          min-height: 48px;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          padding: 12px 19px;
+          border: 1px solid transparent;
+          border-radius: 16px;
+          font-size: 15px;
+          font-weight: 700;
+          transition: transform .2s ease, background .2s ease;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-primary { background: #fff; color: var(--accent); }
+        .btn-secondary { border-color: rgba(255,255,255,.65); color: #fff; background: rgba(255,255,255,.1); }
+        .section { padding: 64px 0; }
+        .section-heading { max-width: 720px; margin-bottom: 26px; }
+        .section-heading h2 { margin-bottom: 8px; font-size: clamp(30px, 4vw, 42px); line-height: 1.12; }
+        .muted { color: var(--muted); }
+        .map-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 22px; align-items: stretch; }
+        .card {
+          padding: 28px;
+          border: 1px solid var(--border);
+          border-radius: 26px;
+          background: var(--card);
+          box-shadow: var(--shadow);
+        }
+        .location-card { display: flex; flex-direction: column; align-items: flex-start; }
+        .location-card h2 { margin-bottom: 10px; font-size: 30px; }
+        .location-card .btn { margin-top: auto; }
+        .map-wrap { min-height: 360px; overflow: hidden; border: 1px solid var(--border); border-radius: 26px; background: var(--bg-soft); }
+        .map-wrap iframe { width: 100%; height: 100%; min-height: 360px; border: 0; }
+        .tip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        .tip-card { padding: 24px; border: 1px solid var(--border); border-radius: 22px; background: var(--card); }
+        .tip-number {
+          display: inline-grid;
+          width: 38px;
+          height: 38px;
+          margin-bottom: 18px;
+          place-items: center;
+          border-radius: 50%;
           background: var(--bg-soft);
-          color: var(--text);
+          color: var(--accent);
+          font-size: 14px;
+          font-weight: 700;
         }
-
-        @media (max-width: 720px) {
-          .site-nav-inner {
-            justify-content: center;
-            padding: 8px 0;
-          }
-
-          .site-nav a {
-            padding: 9px 10px;
-            font-size: 14px;
-          }
+        .tip-card h3 { margin-bottom: 8px; font-size: 21px; }
+        .tip-card p { margin-bottom: 0; color: var(--muted); }
+        .gallery { padding-top: 8px; }
+        .gallery-grid { display: grid; grid-template-columns: 1.15fr .85fr .85fr; gap: 14px; }
+        .photo-card { position: relative; min-height: 280px; overflow: hidden; border-radius: 24px; background: var(--bg-soft); }
+        .photo-card img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; transition: transform .4s ease; }
+        .photo-card:hover img { transform: scale(1.03); }
+        .photo-card figcaption {
+          position: absolute;
+          right: 0;
+          bottom: 0;
+          left: 0;
+          padding: 36px 18px 16px;
+          color: #fff;
+          font-size: 17px;
+          background: linear-gradient(transparent, rgba(0,0,0,.65));
+        }
+        .gallery-note { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+        .map-link { color: #72543d; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+        footer { border-top: 1px solid var(--border); background: rgba(255,255,255,.75); }
+        .footer-inner { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0; color: var(--muted); font-size: 14px; }
+        @media (max-width: 800px) {
+          .map-layout { grid-template-columns: 1fr; }
+          .tip-grid { grid-template-columns: 1fr; }
+          .gallery-grid { grid-template-columns: 1fr 1fr; }
+          .photo-card:first-child { grid-column: 1 / -1; }
+          .location-card .btn { margin-top: 8px; }
+        }
+        @media (max-width: 600px) {
+          .site-nav-inner { justify-content: center; padding: 8px 0; }
+          .site-nav a { padding: 9px 10px; font-size: 14px; }
+          .hero { padding: 56px 0 48px; }
+          .section { padding: 48px 0; }
+          .card { padding: 22px; }
+          .map-wrap, .map-wrap iframe { min-height: 300px; }
+          .gallery-grid { grid-template-columns: 1fr; }
+          .photo-card:first-child { grid-column: auto; }
+          .photo-card, .photo-card img { min-height: 230px; }
+          .footer-inner { flex-direction: column; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          html { scroll-behavior: auto; }
+          *, *::before, *::after { transition-duration: .01ms !important; }
         }
     </style>
 </head>
@@ -85,8 +171,107 @@
     <div class="container site-nav-inner">
         <a href="index.html">Bienvenidos</a>
         <a href="confirmacion.html">Confirmar asistencia</a>
-        <a href="maps.html" aria-current="page">Como llegar</a>
+        <a href="maps.html" aria-current="page">Cómo llegar</a>
     </div>
 </nav>
+
+<header class="hero">
+    <div class="container hero-copy">
+        <p class="eyebrow">La celebración</p>
+        <h1>Nos vemos en Pinar del Pastor</h1>
+        <p class="lead">Guarda la ubicación y prepara el camino con tiempo. Aquí tienes el mapa y algunos consejos para llegar con calma.</p>
+        <div class="actions">
+            <a class="btn btn-primary" href="https://maps.app.goo.gl/1gZr1MYi8eTD4kLd6" target="_blank" rel="noopener noreferrer">Abrir ubicación en Google Maps <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="#consejos">Ver consejos para el viaje</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="section" aria-labelledby="ubicacion-titulo">
+        <div class="container">
+            <div class="section-heading">
+                <p class="eyebrow">Encuéntranos</p>
+                <h2 id="ubicacion-titulo">La ubicación del evento</h2>
+                <p class="muted">Toca el mapa para abrirlo en Google Maps. Para iniciar la navegación, utiliza el pin exacto que hemos compartido.</p>
+            </div>
+            <div class="map-layout">
+                <article class="card location-card">
+                    <p class="eyebrow">Destino</p>
+                    <h2>Pinar del Pastor</h2>
+                    <p class="muted">La ubicación exacta se abrirá en Google Maps para que puedas consultar la ruta desde donde salgas.</p>
+                    <a class="btn btn-primary" href="https://maps.app.goo.gl/1gZr1MYi8eTD4kLd6" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a>
+                </article>
+                <div class="map-wrap">
+                    <iframe
+                        src="https://www.google.com/maps?q=Pinar%20del%20Pastor&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Mapa de Pinar del Pastor en Google Maps"
+                        allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="consejos" style="padding-top: 0;" aria-labelledby="consejos-titulo">
+        <div class="container">
+            <div class="section-heading">
+                <p class="eyebrow">Un trayecto más fácil</p>
+                <h2 id="consejos-titulo">Consejos para llegar</h2>
+                <p class="muted">Unos pequeños preparativos ayudan a que el viaje empiece sin prisas.</p>
+            </div>
+            <div class="tip-grid">
+                <article class="tip-card">
+                    <span class="tip-number" aria-hidden="true">01</span>
+                    <h3>Guarda el pin exacto</h3>
+                    <p>Abre el enlace de Google Maps antes de salir y comprueba que la ruta termina en Pinar del Pastor, no solo en una localidad cercana.</p>
+                </article>
+                <article class="tip-card">
+                    <span class="tip-number" aria-hidden="true">02</span>
+                    <h3>Sal con margen</h3>
+                    <p>Consulta el tráfico el mismo día y deja tiempo extra por si hay retenciones o necesitas hacer una parada durante el camino.</p>
+                </article>
+                <article class="tip-card">
+                    <span class="tip-number" aria-hidden="true">03</span>
+                    <h3>Prepara el último tramo</h3>
+                    <p>Si la cobertura falla, descarga el mapa de la zona con antelación. Al acercarte, sigue la señalización del recinto y las indicaciones de acceso y aparcamiento.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section gallery" aria-labelledby="galeria-titulo">
+        <div class="container">
+            <div class="section-heading">
+                <p class="eyebrow">El entorno</p>
+                <h2 id="galeria-titulo">Un adelanto del ambiente</h2>
+                <p class="muted">Unas imágenes de inspiración para ir entrando en ambiente antes de la celebración.</p>
+            </div>
+            <div class="gallery-grid">
+                <figure class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85" alt="Bosque de pinos, imagen ilustrativa del entorno natural" loading="lazy" />
+                    <figcaption>Un entorno natural</figcaption>
+                </figure>
+                <figure class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85" alt="Luz entre los árboles, imagen ilustrativa" loading="lazy" />
+                    <figcaption>Luz entre los árboles</figcaption>
+                </figure>
+                <figure class="photo-card">
+                    <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85" alt="Camino entre árboles, imagen ilustrativa" loading="lazy" />
+                    <figcaption>Un camino para compartir</figcaption>
+                </figure>
+            </div>
+            <p class="gallery-note">Imágenes ilustrativas, no son fotografías verificadas del recinto. <a class="map-link" href="https://maps.app.goo.gl/1gZr1MYi8eTD4kLd6" target="_blank" rel="noopener noreferrer">Consulta el lugar y sus fotos en Google Maps ↗</a></p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>Sergio &amp; Lorena · 2 de octubre de 2027</div>
+        <a href="index.html">Volver a la página principal</a>
+    </div>
+</footer>
 </body>
 </html>
