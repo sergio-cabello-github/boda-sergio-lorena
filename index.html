@@ -171,6 +171,8 @@
             align-items: center;
             gap: 24px;
             min-height: 72px;
+            width: min(100% - 32px, 1120px);
+            margin-inline: auto;
         }
         .site-nav .brand {
             color: #414c3d;
@@ -199,6 +201,7 @@
             background: #efe9df;
             color: #414c3d;
         }
+        .site-nav a:focus-visible { outline: 2px solid #b9826b; outline-offset: 4px; }
         @media (max-width: 720px) {
             .site-nav-inner { gap: 12px; padding: 8px 0; }
             .nav-links { gap: 4px; }
