@@ -383,19 +383,104 @@
           display: block;
         }
 
-        .gallery-grid {
+        .gallery-carousel {
           margin-top: 20px;
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0,1fr));
-          gap: 14px;
+          overflow: hidden;
+          border: 1px solid var(--border);
+          border-radius: var(--radius-xl);
+          background: var(--card);
+          box-shadow: var(--shadow);
         }
 
-        .gallery-grid img {
-          border-radius: 24px;
-          height: 270px;
+        .gallery-stage {
+          position: relative;
+          background: var(--bg-soft);
+        }
+
+        .gallery-slide {
+          margin: 0;
+          animation: gallery-fade 0.6s ease;
+        }
+
+        .gallery-slide[hidden] {
+          display: none;
+        }
+
+        .gallery-slide img {
+          height: clamp(280px, 52vw, 560px);
           width: 100%;
           object-fit: cover;
-          box-shadow: var(--shadow);
+        }
+
+        @keyframes gallery-fade {
+          from { opacity: 0.55; }
+          to { opacity: 1; }
+        }
+
+        .gallery-controls {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          padding: 14px 18px;
+        }
+
+        .gallery-arrow,
+        .gallery-indicator,
+        .gallery-toggle {
+          border: 1px solid var(--border);
+          background: #fff;
+          color: var(--text);
+          cursor: pointer;
+        }
+
+        .gallery-arrow {
+          display: inline-flex;
+          width: 42px;
+          height: 42px;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+          font-size: 20px;
+        }
+
+        .gallery-indicators {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+        }
+
+        .gallery-indicator {
+          width: 10px;
+          height: 10px;
+          padding: 0;
+          border-radius: 50%;
+        }
+
+        .gallery-indicator[aria-pressed="true"] {
+          background: var(--accent-2);
+          border-color: var(--accent-2);
+        }
+
+        .gallery-arrow:hover,
+        .gallery-indicator:hover,
+        .gallery-toggle:hover {
+          border-color: var(--accent-2);
+        }
+
+        .gallery-arrow:focus-visible,
+        .gallery-indicator:focus-visible,
+        .gallery-toggle:focus-visible {
+          outline: 3px solid rgba(184,148,118,0.5);
+          outline-offset: 3px;
+        }
+
+        .gallery-toggle {
+          padding: 10px 14px;
+          border-radius: 999px;
+          font: inherit;
+          font-size: 14px;
         }
 
         footer {
@@ -421,17 +506,21 @@
             grid-template-columns: 1fr;
           }
 
-          .gallery-grid {
-            grid-template-columns: repeat(2, minmax(0,1fr));
-          }
         }
 
         @media (max-width: 720px) {
           .meta-cards,
           .form-grid-2,
-          .form-grid-3,
-          .gallery-grid {
+          .form-grid-3 {
             grid-template-columns: 1fr;
+          }
+
+          .gallery-slide img {
+            height: 300px;
+          }
+
+          .gallery-controls {
+            padding: 12px;
           }
 
           .gallery-hero {
@@ -469,6 +558,12 @@
 
           .card {
             padding: 22px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .gallery-slide {
+            animation: none;
           }
         }
     </style>
@@ -678,14 +773,35 @@
             <p class="eyebrow">Galería</p>
             <h2>Algunos momentos bonitos</h2>
             <p class="muted" style="max-width: 760px;">
-                He dejado fotos demo para que el diseño quede montado desde ya. Más adelante se sustituyen fácilmente por vuestras fotos reales.
+                Las fotos van cambiando automáticamente; puedes usar las flechas o los puntos para elegir una.
             </p>
 
-            <div class="gallery-grid">
-                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80" alt="Foto demo 1" />
-                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80" alt="Foto demo 2" />
-                <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1400&q=80" alt="Foto demo 3" />
-                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=80" alt="Foto demo 4" />
+            <div class="gallery-carousel" data-gallery role="region" aria-roledescription="carrusel" aria-label="Galería de fotos">
+                <div class="gallery-stage" aria-live="off">
+                    <figure class="gallery-slide is-active" data-gallery-slide>
+                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80" alt="Pareja celebrando su boda" />
+                    </figure>
+                    <figure class="gallery-slide" data-gallery-slide hidden>
+                        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80" alt="Pareja compartiendo un momento especial" />
+                    </figure>
+                    <figure class="gallery-slide" data-gallery-slide hidden>
+                        <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1400&q=80" alt="Celebración romántica al aire libre" />
+                    </figure>
+                    <figure class="gallery-slide" data-gallery-slide hidden>
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=80" alt="Decoración de una celebración de boda" />
+                    </figure>
+                </div>
+                <div class="gallery-controls">
+                    <button class="gallery-arrow" type="button" data-gallery-previous aria-label="Foto anterior">&larr;</button>
+                    <div class="gallery-indicators" role="group" aria-label="Elegir foto">
+                        <button class="gallery-indicator" type="button" data-gallery-indicator aria-label="Mostrar foto 1" aria-pressed="true"></button>
+                        <button class="gallery-indicator" type="button" data-gallery-indicator aria-label="Mostrar foto 2" aria-pressed="false"></button>
+                        <button class="gallery-indicator" type="button" data-gallery-indicator aria-label="Mostrar foto 3" aria-pressed="false"></button>
+                        <button class="gallery-indicator" type="button" data-gallery-indicator aria-label="Mostrar foto 4" aria-pressed="false"></button>
+                    </div>
+                    <button class="gallery-arrow" type="button" data-gallery-next aria-label="Foto siguiente">&rarr;</button>
+                    <button class="gallery-toggle" type="button" data-gallery-toggle aria-pressed="false">Pausar</button>
+                </div>
             </div>
         </div>
     </section>
@@ -706,6 +822,68 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzHjPlH25UM5qBBq4qN1hmkKPbzSJIy4kzSy49G7ky-yYn4XGizaY_zLef9MFWtl65WA/exec";
     // URL anterior (desactivada): https://script.google.com/macros/s/AKfycbzZxqDd8osVrZEbIqOCPx3b50dliAZqIdLb2afqi-Nk1jjWvS1t5cIdBDMI36iSfiv5dQ/exec
 
+    const gallery = document.querySelector("[data-gallery]");
+    if (gallery) {
+      const slides = Array.from(gallery.querySelectorAll("[data-gallery-slide]"));
+      const indicators = Array.from(gallery.querySelectorAll("[data-gallery-indicator]"));
+      const toggle = gallery.querySelector("[data-gallery-toggle]");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let activeIndex = 0;
+      let autoplayTimer;
+      let isPausedByUser = false;
+
+      function showGallerySlide(index) {
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => {
+          const isActive = slideIndex === activeIndex;
+          slide.hidden = !isActive;
+          slide.classList.toggle("is-active", isActive);
+        });
+        indicators.forEach((indicator, indicatorIndex) => {
+          indicator.setAttribute("aria-pressed", String(indicatorIndex === activeIndex));
+        });
+      }
+
+      function stopGalleryAutoplay() {
+        window.clearInterval(autoplayTimer);
+        autoplayTimer = undefined;
+      }
+
+      function startGalleryAutoplay() {
+        stopGalleryAutoplay();
+        if (isPausedByUser || reducedMotion.matches || document.hidden || gallery.matches(":hover, :focus-within")) return;
+        autoplayTimer = window.setInterval(() => showGallerySlide(activeIndex + 1), 5000);
+      }
+
+      toggle.addEventListener("click", () => {
+        isPausedByUser = !isPausedByUser;
+        toggle.setAttribute("aria-pressed", String(isPausedByUser));
+        toggle.textContent = isPausedByUser ? "Reanudar" : "Pausar";
+        if (isPausedByUser) stopGalleryAutoplay();
+        else startGalleryAutoplay();
+      });
+      gallery.querySelector("[data-gallery-previous]").addEventListener("click", () => {
+        showGallerySlide(activeIndex - 1);
+        startGalleryAutoplay();
+      });
+      gallery.querySelector("[data-gallery-next]").addEventListener("click", () => {
+        showGallerySlide(activeIndex + 1);
+        startGalleryAutoplay();
+      });
+      indicators.forEach((indicator, index) => {
+        indicator.addEventListener("click", () => {
+          showGallerySlide(index);
+          startGalleryAutoplay();
+        });
+      });
+      gallery.addEventListener("pointerenter", stopGalleryAutoplay);
+      gallery.addEventListener("pointerleave", startGalleryAutoplay);
+      gallery.addEventListener("focusin", stopGalleryAutoplay);
+      gallery.addEventListener("focusout", () => window.setTimeout(startGalleryAutoplay, 0));
+      document.addEventListener("visibilitychange", startGalleryAutoplay);
+      reducedMotion.addEventListener("change", startGalleryAutoplay);
+      startGalleryAutoplay();
+    }
 
     const form = document.getElementById("rsvpForm");
     const submitBtn = document.getElementById("submitBtn");
