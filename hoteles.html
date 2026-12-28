@@ -33,8 +33,10 @@
         .hero {
           padding: 76px 0 64px;
           background:
-            radial-gradient(circle at 85% 10%, rgba(184,148,118,.2), transparent 25%),
-            linear-gradient(135deg, #efe4dc, #f7f2ee 72%);
+            linear-gradient(90deg, rgba(33,39,29,.68), rgba(33,39,29,.22)),
+            url("DSC_0221.JPG") center 48% / cover,
+            var(--bg-soft);
+          color: #fff;
         }
         .hero-copy { max-width: 760px; }
         .eyebrow {
@@ -45,9 +47,11 @@
           letter-spacing: .14em;
           text-transform: uppercase;
         }
+        .hero .eyebrow { color: #f4d8bd; }
         h1, h2, h3, p { margin-top: 0; }
         h1 { margin-bottom: 16px; font-size: clamp(42px, 7vw, 76px); line-height: 1; font-weight: 500; letter-spacing: -.035em; }
         .lead { max-width: 680px; margin-bottom: 0; font-size: clamp(18px, 2vw, 22px); color: #4b433e; }
+        .hero .lead { color: rgba(255,255,255,.92); }
         .section { padding: 64px 0; }
         .section-heading { max-width: 760px; margin-bottom: 28px; }
         .section-heading h2 { margin-bottom: 8px; font-size: clamp(30px, 4vw, 42px); line-height: 1.12; }
