@@ -223,6 +223,59 @@
           accent-color: var(--accent);
         }
 
+        .label-with-tooltip {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .label-with-tooltip > label {
+          margin: 0;
+        }
+
+        .tooltip-trigger {
+          position: relative;
+          display: inline-flex;
+          width: 20px;
+          height: 20px;
+          align-items: center;
+          justify-content: center;
+          border: 1px solid var(--muted);
+          border-radius: 50%;
+          padding: 0;
+          background: #fff;
+          color: var(--muted);
+          cursor: help;
+          font: 600 13px/1 sans-serif;
+        }
+
+        .tooltip-content {
+          position: absolute;
+          z-index: 1;
+          bottom: calc(100% + 8px);
+          left: 50%;
+          width: min(280px, 80vw);
+          padding: 10px 12px;
+          border-radius: 10px;
+          background: var(--accent);
+          box-shadow: var(--shadow);
+          color: #fff;
+          font: 14px/1.4 Georgia, "Times New Roman", serif;
+          opacity: 0;
+          pointer-events: none;
+          transform: translate(-50%, 4px);
+          transition: opacity 0.15s ease, transform 0.15s ease;
+          visibility: hidden;
+        }
+
+        .tooltip-trigger:hover .tooltip-content,
+        .tooltip-trigger:focus .tooltip-content,
+        .tooltip-trigger:focus-visible .tooltip-content {
+          opacity: 1;
+          transform: translate(-50%, 0);
+          visibility: visible;
+        }
+
         label {
           display: block;
           margin-bottom: 8px;
@@ -479,8 +532,18 @@
                     </div>
 
                     <div>
-                        <label for="transporte">Transporte</label>
-                        <input id="transporte" name="transporte" type="text" placeholder="Ej. Necesito bus / Iré en coche" />
+                        <div class="label-with-tooltip">
+                            <label for="transporte">Transporte</label>
+                            <button class="tooltip-trigger" type="button" aria-label="Información sobre el autobús" aria-describedby="transporteTooltip">
+                                i
+                                <span class="tooltip-content" id="transporteTooltip" role="tooltip">El bus saldrá desde Hinojos a Pinar del Pastor. La hora de salida se concretará unos días antes.</span>
+                            </button>
+                        </div>
+                        <select id="transporte" name="transporte" required>
+                            <option value="" selected disabled>Selecciona una opción</option>
+                            <option value="si">Sí</option>
+                            <option value="no">No</option>
+                        </select>
                     </div>
                 </div>
 
