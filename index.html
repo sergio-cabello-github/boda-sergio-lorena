@@ -133,10 +133,11 @@
         .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 9vw, 110px); align-items: center; }
         .info-copy h2 { font-size: clamp(32px, 4vw, 44px); }
         .info-copy > p:last-child { max-width: 450px; margin: 16px 0 0; color: var(--muted); }
-        .gallery-carousel { max-width: 900px; margin-inline: auto; }
+        .gallery-carousel { width: 100%; }
         .carousel-viewport { position: relative; overflow: hidden; background: #34372f; }
         .carousel-track { display: flex; transition: transform .65s cubic-bezier(.22, .61, .36, 1); }
         .carousel-slide { position: relative; flex: 0 0 100%; min-width: 0; margin: 0; aspect-ratio: 16 / 9; }
+        .carousel-image-toggle { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
         .carousel-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
         .carousel-slide figcaption {
             position: absolute;
@@ -163,8 +164,8 @@
             cursor: pointer;
             transform: translateY(-50%);
         }
-        .carousel-arrow:hover, .carousel-play:hover { background: #f0e9dd; }
-        .carousel-arrow:focus-visible, .carousel-dot:focus-visible, .carousel-play:focus-visible {
+        .carousel-arrow:hover { background: #f0e9dd; }
+        .carousel-arrow:focus-visible, .carousel-dot:focus-visible, .carousel-image-toggle:focus-visible {
             outline: 2px solid var(--clay);
             outline-offset: 3px;
         }
@@ -182,15 +183,6 @@
             cursor: pointer;
         }
         .carousel-dot[aria-current="true"] { background: var(--olive); transform: scale(1.25); }
-        .carousel-play {
-            min-height: 38px;
-            padding: 7px 12px;
-            border: 1px solid var(--line);
-            background: var(--white);
-            color: var(--olive-dark);
-            font: inherit;
-            cursor: pointer;
-        }
         .gallery-note { margin: 16px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
         .info-note {
             padding: 29px 32px;
@@ -334,45 +326,56 @@
                     <h2 id="galeria-title">Un pequeño adelanto</h2>
                     <p>Algunas fotos de prueba para compartir nuestros recuerdos.</p>
                 </div>
-                <div class="gallery-carousel" id="gallery-carousel" role="region" aria-roledescription="carrusel" aria-label="Galería de fotos de prueba">
-                    <div class="carousel-viewport">
-                        <div class="carousel-track" id="carousel-track" aria-live="off">
-                            <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="1 de 5">
+            </div>
+            <div class="gallery-carousel" id="gallery-carousel" role="region" aria-roledescription="carrusel" aria-label="Galería de fotos de prueba">
+                <div class="carousel-viewport">
+                    <div class="carousel-track" id="carousel-track" aria-live="off">
+                        <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="1 de 5">
+                            <button class="carousel-image-toggle" type="button" aria-label="Pausar o reanudar la presentación" aria-pressed="false">
                                 <img src="DSC_0221.JPG" alt="Fotografía de prueba, recuerdo 1" loading="lazy" decoding="async" />
-                                <figcaption>Recuerdo 1</figcaption>
-                            </figure>
-                            <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="2 de 5" aria-hidden="true">
+                            </button>
+                            <figcaption>Recuerdo 1</figcaption>
+                        </figure>
+                        <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="2 de 5" aria-hidden="true">
+                            <button class="carousel-image-toggle" type="button" aria-label="Pausar o reanudar la presentación" aria-pressed="false" disabled>
                                 <img src="DSC_0229.JPG" alt="Fotografía de prueba, recuerdo 2" loading="lazy" decoding="async" />
-                                <figcaption>Recuerdo 2</figcaption>
-                            </figure>
-                            <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="3 de 5" aria-hidden="true">
+                            </button>
+                            <figcaption>Recuerdo 2</figcaption>
+                        </figure>
+                        <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="3 de 5" aria-hidden="true">
+                            <button class="carousel-image-toggle" type="button" aria-label="Pausar o reanudar la presentación" aria-pressed="false" disabled>
                                 <img src="DSC_0834.JPG" alt="Fotografía de prueba, recuerdo 3" loading="lazy" decoding="async" />
-                                <figcaption>Recuerdo 3</figcaption>
-                            </figure>
-                            <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="4 de 5" aria-hidden="true">
+                            </button>
+                            <figcaption>Recuerdo 3</figcaption>
+                        </figure>
+                        <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="4 de 5" aria-hidden="true">
+                            <button class="carousel-image-toggle" type="button" aria-label="Pausar o reanudar la presentación" aria-pressed="false" disabled>
                                 <img src="DSC_0838.JPG" alt="Fotografía de prueba, recuerdo 4" loading="lazy" decoding="async" />
-                                <figcaption>Recuerdo 4</figcaption>
-                            </figure>
-                            <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="5 de 5" aria-hidden="true">
+                            </button>
+                            <figcaption>Recuerdo 4</figcaption>
+                        </figure>
+                        <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="5 de 5" aria-hidden="true">
+                            <button class="carousel-image-toggle" type="button" aria-label="Pausar o reanudar la presentación" aria-pressed="false" disabled>
                                 <img src="DSC_0843.JPG" alt="Fotografía de prueba, recuerdo 5" loading="lazy" decoding="async" />
-                                <figcaption>Recuerdo 5</figcaption>
-                            </figure>
-                        </div>
-                        <button class="carousel-arrow carousel-arrow-previous" type="button" aria-label="Foto anterior">‹</button>
-                        <button class="carousel-arrow carousel-arrow-next" type="button" aria-label="Foto siguiente">›</button>
+                            </button>
+                            <figcaption>Recuerdo 5</figcaption>
+                        </figure>
                     </div>
-                    <div class="carousel-controls">
-                        <div class="carousel-dots" role="group" aria-label="Seleccionar foto">
-                            <button class="carousel-dot" type="button" aria-label="Mostrar foto 1" aria-current="true"></button>
-                            <button class="carousel-dot" type="button" aria-label="Mostrar foto 2" aria-current="false"></button>
-                            <button class="carousel-dot" type="button" aria-label="Mostrar foto 3" aria-current="false"></button>
-                            <button class="carousel-dot" type="button" aria-label="Mostrar foto 4" aria-current="false"></button>
-                            <button class="carousel-dot" type="button" aria-label="Mostrar foto 5" aria-current="false"></button>
-                        </div>
-                        <button class="carousel-play" id="carousel-play" type="button" aria-pressed="false">Pausar</button>
+                    <button class="carousel-arrow carousel-arrow-previous" type="button" aria-label="Foto anterior">‹</button>
+                    <button class="carousel-arrow carousel-arrow-next" type="button" aria-label="Foto siguiente">›</button>
+                </div>
+                <div class="carousel-controls">
+                    <div class="carousel-dots" role="group" aria-label="Seleccionar foto">
+                        <button class="carousel-dot" type="button" aria-label="Mostrar foto 1" aria-current="true"></button>
+                        <button class="carousel-dot" type="button" aria-label="Mostrar foto 2" aria-current="false"></button>
+                        <button class="carousel-dot" type="button" aria-label="Mostrar foto 3" aria-current="false"></button>
+                        <button class="carousel-dot" type="button" aria-label="Mostrar foto 4" aria-current="false"></button>
+                        <button class="carousel-dot" type="button" aria-label="Mostrar foto 5" aria-current="false"></button>
                     </div>
                 </div>
-                <p class="gallery-note">Fotos de prueba: se pueden sustituir por las definitivas.</p>
+            </div>
+            <div class="container">
+                <p class="gallery-note">Haz clic en la imagen para pausar o reanudar el carrusel. Fotos de prueba, se pueden sustituir por las definitivas.</p>
             </div>
         </section>
 
@@ -412,11 +415,12 @@
         const track = document.querySelector("#carousel-track");
         const slides = Array.from(track.querySelectorAll(".carousel-slide"));
         const dots = Array.from(carousel.querySelectorAll(".carousel-dot"));
-        const playButton = document.querySelector("#carousel-play");
+        const imageToggleButtons = Array.from(carousel.querySelectorAll(".carousel-image-toggle"));
         const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         let activeSlide = 0;
         let isPaused = prefersReducedMotion.matches;
         let isVisible = false;
+        let isFocusPaused = false;
         let autoplayTimer;
 
         function showSlide(index) {
@@ -424,18 +428,17 @@
             track.style.transform = `translateX(-${activeSlide * 100}%)`;
             slides.forEach((slide, slideIndex) => {
                 slide.setAttribute("aria-hidden", String(slideIndex !== activeSlide));
+                imageToggleButtons[slideIndex].disabled = slideIndex !== activeSlide;
                 dots[slideIndex].setAttribute("aria-current", String(slideIndex === activeSlide));
             });
         }
 
         function updateAutoplay() {
             window.clearInterval(autoplayTimer);
-            playButton.textContent = isPaused ? "Reanudar" : "Pausar";
-            playButton.setAttribute("aria-label", isPaused ? "Reanudar presentación" : "Pausar presentación");
-            playButton.setAttribute("aria-pressed", String(isPaused));
+            imageToggleButtons.forEach(button => button.setAttribute("aria-pressed", String(isPaused)));
             track.setAttribute("aria-live", isPaused ? "polite" : "off");
-            if (!isPaused && isVisible && !document.hidden && !carousel.matches(":hover") && !carousel.contains(document.activeElement)) {
-                autoplayTimer = window.setInterval(() => showSlide(activeSlide + 1), 5000);
+            if (!isPaused && !isFocusPaused && isVisible && !document.hidden) {
+                autoplayTimer = window.setInterval(() => showSlide(activeSlide + 1), 3000);
             }
         }
 
@@ -453,14 +456,24 @@
                 updateAutoplay();
             });
         });
-        playButton.addEventListener("click", () => {
-            isPaused = !isPaused;
+        imageToggleButtons.forEach(button => {
+            button.addEventListener("click", event => {
+                isPaused = !isPaused;
+                if (event.detail > 0) {
+                    isFocusPaused = false;
+                    button.blur();
+                }
+                updateAutoplay();
+            });
+        });
+        carousel.addEventListener("focusin", () => {
+            isFocusPaused = true;
             updateAutoplay();
         });
-        carousel.addEventListener("pointerenter", updateAutoplay);
-        carousel.addEventListener("pointerleave", updateAutoplay);
-        carousel.addEventListener("focusin", updateAutoplay);
-        carousel.addEventListener("focusout", () => window.setTimeout(updateAutoplay));
+        carousel.addEventListener("focusout", () => window.setTimeout(() => {
+            isFocusPaused = carousel.contains(document.activeElement);
+            updateAutoplay();
+        }));
         carousel.addEventListener("keydown", event => {
             if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
                 event.preventDefault();
@@ -478,6 +491,7 @@
             updateAutoplay();
         }, { threshold: 0.3 });
         galleryVisibility.observe(carousel);
+        showSlide(0);
         updateAutoplay();
     </script>
 </body>
