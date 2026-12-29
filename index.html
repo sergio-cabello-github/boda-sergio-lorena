@@ -133,59 +133,65 @@
         .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 9vw, 110px); align-items: center; }
         .info-copy h2 { font-size: clamp(32px, 4vw, 44px); }
         .info-copy > p:last-child { max-width: 450px; margin: 16px 0 0; color: var(--muted); }
-        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        .gallery-item {
-            position: relative;
-            display: block;
-            min-height: 240px;
-            padding: 0;
-            overflow: hidden;
-            border: 0;
-            background: var(--line);
-            cursor: pointer;
-            text-align: left;
-        }
-        .gallery-item img { display: block; width: 100%; height: 280px; object-fit: cover; transition: transform .3s ease; }
-        .gallery-item:hover img { transform: scale(1.04); }
-        .gallery-item:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
-        .gallery-item span {
+        .gallery-carousel { max-width: 900px; margin-inline: auto; }
+        .carousel-viewport { position: relative; overflow: hidden; background: #34372f; }
+        .carousel-track { display: flex; transition: transform .65s cubic-bezier(.22, .61, .36, 1); }
+        .carousel-slide { position: relative; flex: 0 0 100%; min-width: 0; margin: 0; aspect-ratio: 16 / 9; }
+        .carousel-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .carousel-slide figcaption {
             position: absolute;
             right: 0;
             bottom: 0;
             left: 0;
-            padding: 32px 16px 14px;
+            padding: 58px 24px 22px;
             color: white;
-            font: 18px var(--serif);
-            background: linear-gradient(transparent, rgba(28, 31, 26, .7));
+            font: 22px var(--serif);
+            background: linear-gradient(transparent, rgba(28, 31, 26, .76));
         }
-        .gallery-note { margin: 16px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
-        .gallery-viewer {
-            width: min(900px, calc(100% - 32px));
-            max-width: none;
-            max-height: calc(100% - 32px);
-            padding: 20px;
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            display: grid;
+            width: 46px;
+            height: 46px;
+            place-items: center;
             border: 0;
+            border-radius: 50%;
             background: var(--white);
-            color: var(--ink);
+            color: var(--olive-dark);
+            font-size: 25px;
+            cursor: pointer;
+            transform: translateY(-50%);
         }
-        .gallery-viewer::backdrop { background: rgba(28, 31, 26, .84); }
-        .gallery-viewer img { display: block; width: 100%; max-height: 72vh; object-fit: contain; background: #222; }
-        .gallery-viewer-header, .gallery-viewer-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-        .gallery-viewer-header { margin-bottom: 14px; }
-        .gallery-viewer-footer { margin-top: 14px; }
-        .gallery-viewer button {
-            min-height: 42px;
-            padding: 8px 14px;
+        .carousel-arrow:hover, .carousel-play:hover { background: #f0e9dd; }
+        .carousel-arrow:focus-visible, .carousel-dot:focus-visible, .carousel-play:focus-visible {
+            outline: 2px solid var(--clay);
+            outline-offset: 3px;
+        }
+        .carousel-arrow-previous { left: 16px; }
+        .carousel-arrow-next { right: 16px; }
+        .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 18px; padding-top: 18px; }
+        .carousel-dots { display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: #c9c8bd;
+            cursor: pointer;
+        }
+        .carousel-dot[aria-current="true"] { background: var(--olive); transform: scale(1.25); }
+        .carousel-play {
+            min-height: 38px;
+            padding: 7px 12px;
             border: 1px solid var(--line);
             background: var(--white);
             color: var(--olive-dark);
             font: inherit;
             cursor: pointer;
         }
-        .gallery-viewer button:hover { background: #f0e9dd; }
-        .gallery-viewer button:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
-        .gallery-viewer-count { color: var(--muted); font-size: 13px; }
-        .gallery-viewer-caption { margin: 0; color: var(--olive-dark); font: 20px var(--serif); }
+        .gallery-note { margin: 16px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
         .info-note {
             padding: 29px 32px;
             border-left: 2px solid var(--clay);
@@ -210,10 +216,12 @@
             .detail + .detail { border-top: 1px solid var(--line); border-left: 0; }
             .info-grid { grid-template-columns: 1fr; gap: 28px; }
             .info-note { padding: 24px; }
-            .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-            .gallery-item img { height: 210px; }
-            .gallery-viewer { padding: 12px; }
-            .gallery-viewer-footer { align-items: flex-start; flex-wrap: wrap; }
+            .carousel-slide { aspect-ratio: 4 / 3; }
+            .carousel-arrow { width: 40px; height: 40px; }
+            .carousel-arrow-previous { left: 10px; }
+            .carousel-arrow-next { right: 10px; }
+            .carousel-slide figcaption { padding: 46px 16px 16px; font-size: 19px; }
+            .carousel-controls { gap: 12px; }
             .footer-inner { flex-direction: column; gap: 6px; text-align: center; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -326,27 +334,43 @@
                     <h2 id="galeria-title">Un pequeño adelanto</h2>
                     <p>Algunas fotos de prueba para compartir nuestros recuerdos.</p>
                 </div>
-                <div class="gallery-grid" aria-label="Galería de fotos de prueba">
-                    <button class="gallery-item" type="button" data-caption="Recuerdo 1">
-                        <img src="DSC_0221.JPG" alt="Fotografía de prueba, recuerdo 1" loading="lazy" />
-                        <span>Recuerdo 1</span>
-                    </button>
-                    <button class="gallery-item" type="button" data-caption="Recuerdo 2">
-                        <img src="DSC_0229.JPG" alt="Fotografía de prueba, recuerdo 2" loading="lazy" />
-                        <span>Recuerdo 2</span>
-                    </button>
-                    <button class="gallery-item" type="button" data-caption="Recuerdo 3">
-                        <img src="DSC_0834.JPG" alt="Fotografía de prueba, recuerdo 3" loading="lazy" />
-                        <span>Recuerdo 3</span>
-                    </button>
-                    <button class="gallery-item" type="button" data-caption="Recuerdo 4">
-                        <img src="DSC_0838.JPG" alt="Fotografía de prueba, recuerdo 4" loading="lazy" />
-                        <span>Recuerdo 4</span>
-                    </button>
-                    <button class="gallery-item" type="button" data-caption="Recuerdo 5">
-                        <img src="DSC_0843.JPG" alt="Fotografía de prueba, recuerdo 5" loading="lazy" />
-                        <span>Recuerdo 5</span>
-                    </button>
+                <div class="gallery-carousel" id="gallery-carousel" role="region" aria-roledescription="carrusel" aria-label="Galería de fotos de prueba">
+                    <div class="carousel-viewport">
+                        <div class="carousel-track" id="carousel-track" aria-live="off">
+                            <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="1 de 5">
+                                <img src="DSC_0221.JPG" alt="Fotografía de prueba, recuerdo 1" loading="lazy" decoding="async" />
+                                <figcaption>Recuerdo 1</figcaption>
+                            </figure>
+                            <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="2 de 5" aria-hidden="true">
+                                <img src="DSC_0229.JPG" alt="Fotografía de prueba, recuerdo 2" loading="lazy" decoding="async" />
+                                <figcaption>Recuerdo 2</figcaption>
+                            </figure>
+                            <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="3 de 5" aria-hidden="true">
+                                <img src="DSC_0834.JPG" alt="Fotografía de prueba, recuerdo 3" loading="lazy" decoding="async" />
+                                <figcaption>Recuerdo 3</figcaption>
+                            </figure>
+                            <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="4 de 5" aria-hidden="true">
+                                <img src="DSC_0838.JPG" alt="Fotografía de prueba, recuerdo 4" loading="lazy" decoding="async" />
+                                <figcaption>Recuerdo 4</figcaption>
+                            </figure>
+                            <figure class="carousel-slide" aria-roledescription="diapositiva" aria-label="5 de 5" aria-hidden="true">
+                                <img src="DSC_0843.JPG" alt="Fotografía de prueba, recuerdo 5" loading="lazy" decoding="async" />
+                                <figcaption>Recuerdo 5</figcaption>
+                            </figure>
+                        </div>
+                        <button class="carousel-arrow carousel-arrow-previous" type="button" aria-label="Foto anterior">‹</button>
+                        <button class="carousel-arrow carousel-arrow-next" type="button" aria-label="Foto siguiente">›</button>
+                    </div>
+                    <div class="carousel-controls">
+                        <div class="carousel-dots" role="group" aria-label="Seleccionar foto">
+                            <button class="carousel-dot" type="button" aria-label="Mostrar foto 1" aria-current="true"></button>
+                            <button class="carousel-dot" type="button" aria-label="Mostrar foto 2" aria-current="false"></button>
+                            <button class="carousel-dot" type="button" aria-label="Mostrar foto 3" aria-current="false"></button>
+                            <button class="carousel-dot" type="button" aria-label="Mostrar foto 4" aria-current="false"></button>
+                            <button class="carousel-dot" type="button" aria-label="Mostrar foto 5" aria-current="false"></button>
+                        </div>
+                        <button class="carousel-play" id="carousel-play" type="button" aria-pressed="false">Pausar</button>
+                    </div>
                 </div>
                 <p class="gallery-note">Fotos de prueba: se pueden sustituir por las definitivas.</p>
             </div>
@@ -383,53 +407,78 @@
             <span class="footer-date">2 · 10 · 2027</span>
         </div>
     </footer>
-    <dialog class="gallery-viewer" id="gallery-viewer" aria-labelledby="gallery-viewer-caption">
-        <div class="gallery-viewer-header">
-            <span class="gallery-viewer-count" id="gallery-viewer-count" aria-live="polite"></span>
-            <button type="button" id="gallery-close" aria-label="Cerrar galería">Cerrar</button>
-        </div>
-        <img id="gallery-viewer-image" alt="" />
-        <div class="gallery-viewer-footer">
-            <button type="button" id="gallery-previous">Anterior</button>
-            <p class="gallery-viewer-caption" id="gallery-viewer-caption"></p>
-            <button type="button" id="gallery-next">Siguiente</button>
-        </div>
-    </dialog>
     <script>
-        const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
-        const galleryViewer = document.querySelector("#gallery-viewer");
-        const viewerImage = document.querySelector("#gallery-viewer-image");
-        const viewerCaption = document.querySelector("#gallery-viewer-caption");
-        const viewerCount = document.querySelector("#gallery-viewer-count");
-        let activePhotoIndex = 0;
+        const carousel = document.querySelector("#gallery-carousel");
+        const track = document.querySelector("#carousel-track");
+        const slides = Array.from(track.querySelectorAll(".carousel-slide"));
+        const dots = Array.from(carousel.querySelectorAll(".carousel-dot"));
+        const playButton = document.querySelector("#carousel-play");
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let activeSlide = 0;
+        let isPaused = prefersReducedMotion.matches;
+        let isVisible = false;
+        let autoplayTimer;
 
-        function showPhoto(index) {
-            activePhotoIndex = (index + galleryItems.length) % galleryItems.length;
-            const item = galleryItems[activePhotoIndex];
-            const image = item.querySelector("img");
-            viewerImage.src = image.src;
-            viewerImage.alt = image.alt;
-            viewerCaption.textContent = item.dataset.caption;
-            viewerCount.textContent = `${activePhotoIndex + 1} de ${galleryItems.length}`;
+        function showSlide(index) {
+            activeSlide = (index + slides.length) % slides.length;
+            track.style.transform = `translateX(-${activeSlide * 100}%)`;
+            slides.forEach((slide, slideIndex) => {
+                slide.setAttribute("aria-hidden", String(slideIndex !== activeSlide));
+                dots[slideIndex].setAttribute("aria-current", String(slideIndex === activeSlide));
+            });
         }
 
-        galleryItems.forEach((item, index) => {
-            item.addEventListener("click", () => {
-                showPhoto(index);
-                galleryViewer.showModal();
+        function updateAutoplay() {
+            window.clearInterval(autoplayTimer);
+            playButton.textContent = isPaused ? "Reanudar" : "Pausar";
+            playButton.setAttribute("aria-label", isPaused ? "Reanudar presentación" : "Pausar presentación");
+            playButton.setAttribute("aria-pressed", String(isPaused));
+            track.setAttribute("aria-live", isPaused ? "polite" : "off");
+            if (!isPaused && isVisible && !document.hidden && !carousel.matches(":hover") && !carousel.contains(document.activeElement)) {
+                autoplayTimer = window.setInterval(() => showSlide(activeSlide + 1), 5000);
+            }
+        }
+
+        carousel.querySelector(".carousel-arrow-previous").addEventListener("click", () => {
+            showSlide(activeSlide - 1);
+            updateAutoplay();
+        });
+        carousel.querySelector(".carousel-arrow-next").addEventListener("click", () => {
+            showSlide(activeSlide + 1);
+            updateAutoplay();
+        });
+        dots.forEach((dot, index) => {
+            dot.addEventListener("click", () => {
+                showSlide(index);
+                updateAutoplay();
             });
         });
-
-        document.querySelector("#gallery-close").addEventListener("click", () => galleryViewer.close());
-        document.querySelector("#gallery-previous").addEventListener("click", () => showPhoto(activePhotoIndex - 1));
-        document.querySelector("#gallery-next").addEventListener("click", () => showPhoto(activePhotoIndex + 1));
-        galleryViewer.addEventListener("click", event => {
-            if (event.target === galleryViewer) galleryViewer.close();
+        playButton.addEventListener("click", () => {
+            isPaused = !isPaused;
+            updateAutoplay();
         });
-        galleryViewer.addEventListener("keydown", event => {
-            if (event.key === "ArrowLeft") showPhoto(activePhotoIndex - 1);
-            if (event.key === "ArrowRight") showPhoto(activePhotoIndex + 1);
+        carousel.addEventListener("pointerenter", updateAutoplay);
+        carousel.addEventListener("pointerleave", updateAutoplay);
+        carousel.addEventListener("focusin", updateAutoplay);
+        carousel.addEventListener("focusout", () => window.setTimeout(updateAutoplay));
+        carousel.addEventListener("keydown", event => {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                event.preventDefault();
+                showSlide(activeSlide + (event.key === "ArrowRight" ? 1 : -1));
+                updateAutoplay();
+            }
         });
+        document.addEventListener("visibilitychange", updateAutoplay);
+        prefersReducedMotion.addEventListener("change", event => {
+            if (event.matches) isPaused = true;
+            updateAutoplay();
+        });
+        const galleryVisibility = new IntersectionObserver(entries => {
+            isVisible = entries.some(entry => entry.isIntersecting);
+            updateAutoplay();
+        }, { threshold: 0.3 });
+        galleryVisibility.observe(carousel);
+        updateAutoplay();
     </script>
 </body>
 </html>
