@@ -179,25 +179,48 @@
 
         .attendee-row {
           display: grid;
-          grid-template-columns: minmax(0, 1fr) auto;
+          grid-template-columns: minmax(0, 1fr) minmax(220px, auto);
           align-items: end;
           gap: 14px;
         }
 
         .attendee-type {
-          display: flex;
-          align-items: center;
+          display: grid;
+          align-content: center;
           gap: 8px;
-          min-height: 50px;
           margin: 0;
+          padding: 0;
+          border: 0;
+        }
+
+        .attendee-type legend {
+          margin-bottom: 8px;
+          padding: 0;
+          font-size: 14px;
+          font-weight: 600;
+        }
+
+        .attendee-type-options {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        .attendee-type-option {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          margin: 0;
+          font-size: 14px;
           white-space: nowrap;
         }
 
-        .attendee-type input {
+        .attendee-type-option input {
           width: 18px;
           min-height: 18px;
           margin: 0;
           padding: 0;
+          accent-color: var(--accent);
         }
 
         label {
@@ -310,6 +333,10 @@
 
           .form-grid-2,
           .form-grid-3 {
+            grid-template-columns: 1fr;
+          }
+
+          .attendee-row {
             grid-template-columns: 1fr;
           }
         }
@@ -525,15 +552,30 @@
         nameInput.placeholder = "Nombre y apellidos";
         nameField.append(nameLabel, nameInput);
 
-        const childLabel = document.createElement("label");
-        const childCheckbox = document.createElement("input");
-        childLabel.className = "attendee-type";
-        childCheckbox.name = `acompanante_${index}_es_nino`;
-        childCheckbox.type = "checkbox";
-        childCheckbox.value = "si";
-        childLabel.append(childCheckbox, document.createTextNode("Es niño/a"));
+        const typeField = document.createElement("fieldset");
+        const typeLegend = document.createElement("legend");
+        const typeOptions = document.createElement("div");
+        typeField.className = "attendee-type";
+        typeLegend.textContent = "Tipo de acompañante";
+        typeOptions.className = "attendee-type-options";
 
-        row.append(nameField, childLabel);
+        [
+          { value: "niño", label: "Niño/a (menor de 18)" },
+          { value: "adulto", label: "Adulto (18 años o más)" }
+        ].forEach((option) => {
+          const optionLabel = document.createElement("label");
+          const optionInput = document.createElement("input");
+          optionLabel.className = "attendee-type-option";
+          optionInput.name = `acompanante_${index}_tipo`;
+          optionInput.type = "radio";
+          optionInput.value = option.value;
+          optionInput.required = true;
+          optionLabel.append(optionInput, document.createTextNode(option.label));
+          typeOptions.append(optionLabel);
+        });
+        typeField.append(typeLegend, typeOptions);
+
+        row.append(nameField, typeField);
         acompanantesContainer.append(row);
       }
     }
@@ -567,7 +609,7 @@
       data.acompanantes = JSON.stringify(
         Array.from(acompanantesContainer.querySelectorAll(".attendee-row"), (row) => ({
           nombre: row.querySelector('input[type="text"]').value.trim(),
-          tipo: row.querySelector('input[type="checkbox"]').checked ? "niño" : "adulto"
+          tipo: row.querySelector('input[type="radio"]:checked').value
         }))
       );
 
