@@ -228,7 +228,9 @@ function getOrCreateHeaders_(sheet) {
     "evento",
     "fechaEvento",
     "modificado",
-    "acompanantes"
+    "acompanantes",
+    "visitaSevilla",
+    "visitaDonana"
   ];
 
   const lastCol = sheet.getLastColumn();
@@ -241,7 +243,14 @@ function getOrCreateHeaders_(sheet) {
     return required;
   }
 
-  ["email", "telefono", "modificado", "acompanantes"].forEach(function (header) {
+  [
+    "email",
+    "telefono",
+    "modificado",
+    "acompanantes",
+    "visitaSevilla",
+    "visitaDonana"
+  ].forEach(function (header) {
     if (headers.indexOf(header) === -1) {
       headers.push(header);
     }
@@ -298,6 +307,8 @@ function buildRow_(idx, data, now, isUpdate, existingFechaRegistro) {
   setIfExists_(row, idx, "fechaEvento", data.fechaEvento || "");
   setIfExists_(row, idx, "modificado", isUpdate ? now : "");
   setIfExists_(row, idx, "acompanantes", data.acompanantes || "[]");
+  setIfExists_(row, idx, "visitaSevilla", data.visitaSevilla || "");
+  setIfExists_(row, idx, "visitaDonana", data.visitaDonana || "");
 
   return row;
 }
@@ -323,6 +334,8 @@ function sendNotificationEmail_(data, fecha, mode) {
       "Email: " + (normalizeEmail_(data.email) || ""),
       "Teléfono: " + (normalizePhone_(data.telefono) || ""),
       "Asistencia: " + (data.asistencia || ""),
+      "Visita a Sevilla: " + (data.visitaSevilla || ""),
+      "Visita a Doñana: " + (data.visitaDonana || ""),
       "Fecha: " + fecha
     ].join("\n")
   });
