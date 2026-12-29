@@ -162,6 +162,44 @@
           grid-template-columns: 1.2fr 0.7fr 1fr;
         }
 
+        .attendee-fields {
+          display: grid;
+          gap: 14px;
+        }
+
+        .attendee-fields[hidden] {
+          display: none;
+        }
+
+        .attendee-fields h3 {
+          margin: 0;
+          font-size: 18px;
+          font-weight: 500;
+        }
+
+        .attendee-row {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-items: end;
+          gap: 14px;
+        }
+
+        .attendee-type {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          min-height: 50px;
+          margin: 0;
+          white-space: nowrap;
+        }
+
+        .attendee-type input {
+          width: 18px;
+          min-height: 18px;
+          margin: 0;
+          padding: 0;
+        }
+
         label {
           display: block;
           margin-bottom: 8px;
@@ -401,6 +439,8 @@
                     </div>
                 </div>
 
+                <div id="acompanantesContainer" class="attendee-fields" hidden aria-live="polite"></div>
+
                 <div class="form-grid-2">
                     <div>
                         <label for="alergias">Alergias o preferencias alimentarias</label>
@@ -452,9 +492,54 @@
     const form = document.getElementById("rsvpForm");
     const submitBtn = document.getElementById("submitBtn");
     const statusBox = document.getElementById("statusBox");
+    const asistentesSelect = document.getElementById("asistentes");
+    const acompanantesContainer = document.getElementById("acompanantesContainer");
 
     const errorNombre = document.getElementById("error-nombre");
     const errorEmail = document.getElementById("error-email");
+
+    function updateAcompanantes() {
+      const totalAsistentes = Number(asistentesSelect.value);
+      acompanantesContainer.replaceChildren();
+      acompanantesContainer.hidden = totalAsistentes <= 1;
+
+      if (totalAsistentes <= 1) return;
+
+      const heading = document.createElement("h3");
+      heading.textContent = "Datos de acompañantes";
+      acompanantesContainer.append(heading);
+
+      for (let index = 1; index < totalAsistentes; index += 1) {
+        const row = document.createElement("div");
+        row.className = "attendee-row";
+
+        const nameField = document.createElement("div");
+        const nameLabel = document.createElement("label");
+        const nameInput = document.createElement("input");
+        nameLabel.htmlFor = `acompanante-${index}-nombre`;
+        nameLabel.textContent = `Nombre del acompañante ${index}`;
+        nameInput.id = `acompanante-${index}-nombre`;
+        nameInput.name = `acompanante_${index}_nombre`;
+        nameInput.type = "text";
+        nameInput.required = true;
+        nameInput.placeholder = "Nombre y apellidos";
+        nameField.append(nameLabel, nameInput);
+
+        const childLabel = document.createElement("label");
+        const childCheckbox = document.createElement("input");
+        childLabel.className = "attendee-type";
+        childCheckbox.name = `acompanante_${index}_es_nino`;
+        childCheckbox.type = "checkbox";
+        childCheckbox.value = "si";
+        childLabel.append(childCheckbox, document.createTextNode("Es niño/a"));
+
+        row.append(nameField, childLabel);
+        acompanantesContainer.append(row);
+      }
+    }
+
+    asistentesSelect.addEventListener("change", updateAcompanantes);
+    updateAcompanantes();
 
     function resetErrors() {
       errorNombre.textContent = "";
@@ -479,6 +564,12 @@
       const formData = new FormData(form);
       const data = Object.fromEntries(formData.entries());
       data.email = (data.email || "").trim().toLowerCase(); // Email is the unique ID
+      data.acompanantes = JSON.stringify(
+        Array.from(acompanantesContainer.querySelectorAll(".attendee-row"), (row) => ({
+          nombre: row.querySelector('input[type="text"]').value.trim(),
+          tipo: row.querySelector('input[type="checkbox"]').checked ? "niño" : "adulto"
+        }))
+      );
 
       let hasError = false;
 
@@ -532,6 +623,7 @@
         }
 
         form.reset();
+        updateAcompanantes();
         if (normalizedResult.includes("updated")) {
           showStatus("success", "Hemos actualizado tu confirmacion existente (mismo email). Gracias.");
         } else {
