@@ -223,6 +223,51 @@
           accent-color: var(--accent);
         }
 
+        .activity-section {
+          display: grid;
+          gap: 16px;
+          padding: 20px;
+          border: 1px solid var(--border);
+          border-radius: 18px;
+          background: #fcfaf8;
+        }
+
+        .activity-intro h2 {
+          margin: 0 0 4px;
+          font-size: 20px;
+          font-weight: 500;
+        }
+
+        .activity-intro p {
+          margin: 0;
+          color: var(--muted);
+          font-size: 14px;
+        }
+
+        .activity-choice {
+          display: grid;
+          gap: 8px;
+          margin: 0;
+          padding: 0;
+          border: 0;
+        }
+
+        .activity-choice legend {
+          margin-bottom: 6px;
+          padding: 0;
+          font-size: 15px;
+          font-weight: 600;
+        }
+
+        .activity-choice a {
+          margin-left: 8px;
+          color: #72543d;
+          font-size: 13px;
+          font-weight: 600;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+
         .label-with-tooltip {
           display: flex;
           align-items: center;
@@ -542,6 +587,29 @@
                         </select>
                     </div>
                 </div>        
+
+                <section class="activity-section" aria-labelledby="activities-title">
+                    <div class="activity-intro">
+                        <h2 id="activities-title">¿Te gustaría además acompañarnos a las siguientes actividades?</h2>
+                        <p>Los días se concretarán más adelante.</p>
+                    </div>
+
+                    <fieldset class="activity-choice">
+                        <legend>Visita a Sevilla <a href="visitas.html#visita-sevilla">Más información</a></legend>
+                        <div class="attendee-type-options">
+                            <label class="attendee-type-option"><input type="radio" name="visitaSevilla" value="si" required /> Sí</label>
+                            <label class="attendee-type-option"><input type="radio" name="visitaSevilla" value="no" required /> No</label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="activity-choice">
+                        <legend>Visita a Doñana <a href="visitas.html#visita-donana">Más información</a></legend>
+                        <div class="attendee-type-options">
+                            <label class="attendee-type-option"><input type="radio" name="visitaDonana" value="si" required /> Sí</label>
+                            <label class="attendee-type-option"><input type="radio" name="visitaDonana" value="no" required /> No</label>
+                        </div>
+                    </fieldset>
+                </section>
 
                 <div class="form-actions">
                     <button type="submit" class="btn" id="submitBtn">Enviar confirmación</button>
