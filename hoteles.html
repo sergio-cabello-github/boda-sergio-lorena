@@ -67,6 +67,13 @@
           background: var(--card);
           box-shadow: var(--shadow);
         }
+        .hotel-card-wide {
+          grid-column: 1 / -1;
+          display: grid;
+          grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+          align-items: center;
+          gap: 30px;
+        }
         .hotel-image {
           width: 100%;
           aspect-ratio: 16 / 9;
@@ -74,6 +81,8 @@
           border-radius: 18px;
           object-fit: cover;
         }
+        .hotel-card-wide .hotel-image { height: 100%; min-height: 280px; margin: 0; }
+        .hotel-content { display: flex; flex-direction: column; align-items: flex-start; }
         .hotel-type {
           display: inline-flex;
           margin-bottom: 18px;
@@ -134,6 +143,8 @@
         .footer-inner { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0; color: var(--muted); font-size: 14px; }
         @media (max-width: 800px) {
           .hotel-grid { grid-template-columns: 1fr; }
+          .hotel-card-wide { grid-template-columns: 1fr; gap: 20px; }
+          .hotel-card-wide .hotel-image { min-height: 0; aspect-ratio: 16 / 9; }
         }
         @media (max-width: 600px) {
           .hero { padding: 56px 0 48px; }
@@ -272,6 +283,22 @@
                     <p>Una opción de alojamiento en el entorno de Doñana. Consulta las condiciones y disponibilidad en la página de reserva.</p>
                     <div class="hotel-actions">
                         <a class="btn btn-primary" href="https://www.booking.com/hotel/es/ardea-purpurea.es.html" target="_blank" rel="noopener noreferrer">Ver en Booking.com <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+                <article class="hotel-card hotel-card-wide">
+                    <img class="hotel-image" src="camping-hinojos.jpg" alt="Piscina y alojamientos entre los pinares del Camping Hinojos" loading="lazy" />
+                    <div class="hotel-content">
+                        <span class="hotel-type">Camping y bungalows</span>
+                        <h3>Camping Hinojos</h3>
+                        <p class="hotel-facts">
+                            <span class="hotel-fact">20 km aprox. de Pinar del Pastor</span>
+                            <span class="hotel-fact hotel-rating"><span aria-hidden="true">★</span> 4,2/5 en Google</span>
+                        </p>
+                        <p>Una opción para alojarse junto al entorno natural de Doñana. Consulta las opciones y disponibilidad en su web oficial.</p>
+                        <div class="hotel-actions">
+                            <a class="btn" href="https://maps.app.goo.gl/9Ed3bs8Rvnoqs4Um6" target="_blank" rel="noopener noreferrer">Ver en Google Maps <span aria-hidden="true">↗</span></a>
+                            <a class="btn btn-primary" href="https://europe.huttopia.com/es/site/parque-de-donana/" target="_blank" rel="noopener noreferrer">Visitar su web <span aria-hidden="true">↗</span></a>
+                        </div>
                     </div>
                 </article>
             </div>
