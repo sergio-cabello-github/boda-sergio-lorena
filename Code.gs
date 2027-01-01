@@ -334,7 +334,6 @@ function sendNotificationEmail_(data, fecha, mode) {
       "Email: " + (normalizeEmail_(data.email) || ""),
       "Teléfono: " + (normalizePhone_(data.telefono) || ""),
       "Asistencia: " + (data.asistencia || ""),
-      "Visita a Sevilla: " + (data.visitaSevilla || ""),
       "Visita a Doñana: " + (data.visitaDonana || ""),
       "Fecha: " + fecha
     ].join("\n")
